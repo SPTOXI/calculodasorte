@@ -258,3 +258,6 @@ A camada experimental de covariância foi adicionada para as nove modalidades su
 - `test_matriz_covariancia_loterias.py` — testes unitários da camada.
 
 A matriz principal compara coocorrências observadas com a expectativa hipergeométrica. Super Sete é tratado por posição; trevos, mês da sorte e Time do Coração permanecem dimensões separadas; Dupla Sena exige matrizes independentes para cada sorteio. A camada é descritiva/experimental e não alimenta o gerador. A suíte foi adicionada, mas ainda precisa ser executada em ambiente de CI/local antes de considerar os testes aprovados.
+
+
+O executor `scripts/avaliar_covariancia_todas_loterias.py` lê os históricos locais e gera `relatorios/covariancia_todas_loterias.json`. O primeiro levantamento descritivo está em [RELATORIO_COVARIANCIA_INICIAL_1_0.md](RELATORIO_COVARIANCIA_INICIAL_1_0.md); ele registra diferenças de cobertura histórica e não representa validação preditiva.
