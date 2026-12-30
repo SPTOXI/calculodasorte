@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Instalar dependências de teste
-        run: python -m pip install --upgrade pip pytest requests
+        run: python -m pip install --upgrade pip -r requirements.txt pytest
       - name: Executar testes unitários
         run: python -m pytest -q test_matriz_covariancia_loterias.py
       - name: Avaliar as nove modalidades
