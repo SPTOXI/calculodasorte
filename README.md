@@ -251,13 +251,15 @@ Sistema desenvolvido para fins educacionais e de pesquisa estatística.
 
 ## 🔗 Experimento de Covariância e Associação
 
-A camada experimental de covariância foi adicionada para as nove modalidades suportadas, sem alterar os geradores canônicos.
+A camada experimental de covariância foi adicionada às nove modalidades suportadas, sem alterar os geradores canônicos.
 
-- [Matriz de Covariância e Associação 1.0](MATRIZ_COVARIANCIA_LOTERIAS_1_0.md) — escopo, hipóteses nulas e protocolo de validação.
-- `matriz_covariancia_loterias.py` — motor genérico para sorteios sem reposição, variáveis posicionais e séries categóricas.
-- `test_matriz_covariancia_loterias.py` — testes unitários da camada.
+- [Matriz de Covariância e Associação 1.0](MATRIZ_COVARIANCIA_LOTERIAS_1_0.md) — escopo e hipóteses.
+- `matriz_covariancia_loterias.py` — matriz descritiva original.
+- `validacao_estatistica_covariancia.py` — testes hipergeométricos condicionais, Benjamini-Hochberg e walk-forward incremental.
+- `scripts/avaliar_covariancia_todas_loterias.py` — relatório descritivo.
+- `scripts/validar_covariancia_estatistica.py` — auditoria, estabilidade temporal e diagnóstico walk-forward.
+- [Relatório de validação estatística 1.0](RELATORIO_VALIDACAO_ESTATISTICA_COVARIANCIA_1_0.md).
 
-A matriz principal compara coocorrências observadas com a expectativa hipergeométrica. Super Sete é tratado por posição; trevos, mês da sorte e Time do Coração permanecem dimensões separadas; Dupla Sena exige matrizes independentes para cada sorteio. A camada é descritiva/experimental e não alimenta o gerador. A suíte foi adicionada, mas ainda precisa ser executada em ambiente de CI/local antes de considerar os testes aprovados.
+**Validação em 30/12/2026:** 9 testes unitários aprovados; nove modalidades processadas; nenhum par passou FDR de 5%; não foi observado ganho walk-forward consistente. A camada permanece experimental e não alimenta os geradores canônicos.
 
-
-O executor `scripts/avaliar_covariancia_todas_loterias.py` lê os históricos locais e gera `relatorios/covariancia_todas_loterias.json`. O primeiro levantamento descritivo está em [RELATORIO_COVARIANCIA_INICIAL_1_0.md](RELATORIO_COVARIANCIA_INICIAL_1_0.md); ele registra diferenças de cobertura histórica e não representa validação preditiva.
+A cobertura dos históricos locais é desigual: Mega-Sena tem 53 concursos no arquivo; +Milionária tem 150 e ainda não inclui o histórico 239–418 compartilhado na conversa. Os resultados não devem ser interpretados como validação definitiva para históricos incompletos.
