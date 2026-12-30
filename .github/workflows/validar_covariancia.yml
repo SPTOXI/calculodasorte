@@ -6,6 +6,9 @@ on:
     paths:
       - "matriz_covariancia_loterias.py"
       - "test_matriz_covariancia_loterias.py"
+      - "validacao_estatistica_covariancia.py"
+      - "test_validacao_estatistica_covariancia.py"
+      - "scripts/validar_covariancia_estatistica.py"
       - "scripts/avaliar_covariancia_todas_loterias.py"
       - ".github/workflows/validar_covariancia.yml"
       - "data/**"
