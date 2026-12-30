@@ -1,5 +1,7 @@
 """Executa a camada experimental nas nove modalidades usando os JSONs do repositório.
 
+A execução é coberta pelo workflow validar_covariancia.yml.
+
 Uso: python scripts/avaliar_covariancia_todas_loterias.py
 Gera relatorios/covariancia_todas_loterias.json. Não altera jogos nem geradores.
 """
