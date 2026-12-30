@@ -46,6 +46,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: relatorio-covariancia-todas-loterias
-          path: |\n            relatorios/covariancia_todas_loterias.json\n            relatorios/validacao_estatistica_covariancia.json
+          path: |
+            relatorios/covariancia_todas_loterias.json
+            relatorios/validacao_estatistica_covariancia.json
           if-no-files-found: error
           retention-days: 30
