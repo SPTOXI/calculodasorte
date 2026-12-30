@@ -2,9 +2,9 @@
 
 **Data da execução:** 30/12/2026  
 **Repositório:** SPTOXI/calculodasorte  
-**Workflow:** [GitHub Actions #8](https://github.com/SPTOXI/calculodasorte/actions/runs/52801103655)  
-**Commit de código avaliado:** a72520798fcd202f41f834c536d96665f8e0903f  
-**Artefato:** [relatório JSON (artefato do Actions)](https://github.com/SPTOXI/calculodasorte/actions/runs/52801103655/artifacts/18260814194)
+**Workflow:** [GitHub Actions #9](https://github.com/SPTOXI/calculodasorte/actions/runs/52801103655)  
+**Commit de código avaliado:** cce6440ef59a98dcfccde60c6b25f08308ada678  
+**Artefato:** [relatório JSON (artefato do Actions)](https://github.com/SPTOXI/calculodasorte/actions/runs/52801103655/artifacts/18262291729)
 
 ## 1. Resultado executivo
 
