@@ -72,23 +72,38 @@ def temporal_stability(draws: Sequence[Sequence[int]], universe: Sequence[int], 
 
 def walk_forward_pairs(draws: Sequence[Sequence[int]], universe: Sequence[int],
                        train_min:int=100, top_k:int=10) -> dict:
-    """A cada alvo, ranqueia pares somente no passado e conta pares repetidos no alvo."""
+    """Walk-forward incremental: ranking por lift condicional, sem recomputar testes exatos."""
+    from collections import Counter
+    n_universe=len(universe)
+    if len(draws)<=train_min:
+        return {"targets":0,"status":"insufficient_history"}
+    single=Counter(x for row in draws[:train_min] for x in row)
+    pair=Counter()
+    for row in draws[:train_min]:
+        pair.update(tuple(sorted(x)) for x in combinations(row,2))
+    n_train=train_min
     observations=[]
+    all_pairs=list(combinations(universe,2))
     for target in range(train_min,len(draws)):
-        train=draws[:target]
-        ranked=pair_statistics(train,universe)
-        chosen=[(r["a"],r["b"]) for r in ranked[:top_k]]
+        ranked=sorted(all_pairs,key=lambda ab:(
+            -(pair[tuple(sorted(ab))] / (single[ab[0]]*single[ab[1]]/n_train)
+              if single[ab[0]] and single[ab[1]] else 0.0),
+            -pair[tuple(sorted(ab))],ab))
+        chosen=ranked[:top_k]
         actual=set(draws[target])
         hits=sum(a in actual and b in actual for a,b in chosen)
-        n=len(universe); k=len(draws[target])
-        null_p=k*(k-1)/(n*(n-1))
+        k=len(actual)
+        null_p=k*(k-1)/(n_universe*(n_universe-1))
         observations.append((hits,top_k*null_p))
-    if not observations:
-        return {"targets":0,"status":"insufficient_history"}
+        row=draws[target]
+        single.update(row)
+        pair.update(tuple(sorted(x)) for x in combinations(row,2))
+        n_train+=1
     actual_mean=sum(x[0] for x in observations)/len(observations)
     expected_mean=sum(x[1] for x in observations)/len(observations)
     vals=[x[0]-x[1] for x in observations]
-    se=(sum((x-sum(vals)/len(vals))**2 for x in vals)/(len(vals)-1))**0.5/(len(vals)**0.5) if len(vals)>1 else 0.0
+    mean=sum(vals)/len(vals)
+    se=(sum((x-mean)**2 for x in vals)/(len(vals)-1))**0.5/(len(vals)**0.5) if len(vals)>1 else 0.0
     return {"targets":len(observations),"training_min":train_min,"top_k":top_k,
             "mean_pair_hits":actual_mean,"null_expected_pair_hits":expected_mean,
             "mean_excess":actual_mean-expected_mean,"standard_error_excess":se,
