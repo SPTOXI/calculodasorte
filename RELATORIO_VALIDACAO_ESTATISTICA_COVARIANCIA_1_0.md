@@ -48,6 +48,24 @@ Os registros processados passaram pelas verificações de quantidade sorteada, r
 - Timemania, Lotomania, Dia de Sorte, Dupla Sena e Super Sete: arquivos locais com aproximadamente 150 concursos, insuficientes para avaliar estabilidade de longo prazo.
 - O mês da sorte e o Time do Coração permanecem em análise de frequência separada; não foram incluídos no teste cruzado dezena-categoria nesta versão.
 
+## 3.1 Estabilidade temporal dos 20 pares mais destacados
+
+O Jaccard entre os conjuntos top-20 dos três blocos cronológicos foi baixo:
+
+| Modalidade | Faixa de Jaccard entre blocos |
+|---|---:|
+| Mega-Sena | 0,000–0,026 |
+| Quina | 0,000 |
+| Lotofácil | 0,000–0,081 |
+| Timemania | 0,000–0,053 |
+| Lotomania | 0,000–0,026 |
+| +Milionária | 0,000 |
+| Dia de Sorte | 0,000–0,053 |
+| Dupla Sena — 1º sorteio | 0,000 |
+| Dupla Sena — 2º sorteio | 0,000–0,026 |
+
+A baixa sobreposição indica que os pares mais destacados mudam bastante entre blocos. Isso é incompatível com tratar os pares observados como relações históricas estáveis. O Super Sete teve teste BH entre colunas, mas a estabilidade temporal posicional ainda não foi calculada nesta versão.
+
 ## 4. Walk-forward — pares top 10
 
 | Modalidade | Alvos | Média observada de pares | Esperado sob referência nula | Excesso médio | z descritivo |
