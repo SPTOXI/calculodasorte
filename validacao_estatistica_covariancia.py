@@ -5,6 +5,10 @@ estabilidade temporal e backtest walk-forward descritivo de pares.
 """
 from __future__ import annotations
 from math import comb, sqrt
+try:
+    from scipy.stats import hypergeom as _scipy_hypergeom
+except Exception:
+    _scipy_hypergeom = None
 from itertools import combinations
 from typing import Sequence
 
@@ -14,6 +18,8 @@ def hypergeom_upper_tail(population: int, successes: int, draws: int, observed: 
     hi=min(draws, successes)
     if observed <= lo:
         return 1.0
+    if _scipy_hypergeom is not None:
+        return float(_scipy_hypergeom.sf(observed-1, population, successes, draws))
     den=comb(population, draws)
     return min(1.0, sum(comb(successes,x)*comb(population-successes,draws-x)
                         for x in range(max(lo,observed),hi+1))/den)
