@@ -1,0 +1,46 @@
+name: Validar matriz de covariância
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "matriz_covariancia_loterias.py"
+      - "test_matriz_covariancia_loterias.py"
+      - "scripts/avaliar_covariancia_todas_loterias.py"
+      - ".github/workflows/validar_covariancia.yml"
+      - "data/**"
+  pull_request:
+    paths:
+      - "matriz_covariancia_loterias.py"
+      - "test_matriz_covariancia_loterias.py"
+      - "scripts/avaliar_covariancia_todas_loterias.py"
+      - ".github/workflows/validar_covariancia.yml"
+      - "data/**"
+
+permissions:
+  contents: read
+
+jobs:
+  testes-e-avaliacao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar dependências de teste
+        run: python -m pip install --upgrade pip pytest
+      - name: Executar testes unitários
+        run: python -m pytest -q test_matriz_covariancia_loterias.py
+      - name: Avaliar as nove modalidades
+        run: python scripts/avaliar_covariancia_todas_loterias.py
+      - name: Publicar relatório como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-covariancia-todas-loterias
+          path: relatorios/covariancia_todas_loterias.json
+          if-no-files-found: error
+          retention-days: 30
